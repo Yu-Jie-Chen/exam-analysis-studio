@@ -33,6 +33,11 @@ def priorities(d):
 def text(c,s,x,y,size=10,color=NAVY):
     c.setFillColor(HexColor(color));c.setFont('STSong-Light',size);c.drawString(x,y,str(s))
 def wrap(c,s,x,y,width,size=10,lines=4,leading=16):
+    from formula_pdf import runs, summary_rows, paint_row
+    if any(tex for _,tex in runs(str(s or ''))):
+        blocks,_=summary_rows(' '.join(s.split()),width,'STSong-Light',size,HexColor(NAVY),leading,lines)
+        for i,row in enumerate(blocks):paint_row(c,x,y-i*leading,row)
+        return y-len(blocks)*leading
     s=' '.join(str(s or '').split());line='';rows=[]
     for char in s:
         if pdfmetrics.stringWidth(line+char,'STSong-Light',size)>width:rows.append(line);line=char

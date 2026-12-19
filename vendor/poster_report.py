@@ -32,13 +32,22 @@ def default_digest(d):
         rows.append({'loss':'待核' if not scored(q) else f"{q['max']-q['score']:g}分",'topic':q['topic'],'evidence':q.get('digestEvidence') or evidence,'mastery':q.get('digestMastery') or cause,'action':q.get('digestAction') or action})
     return rows
 class Scene:
-    def __init__(self):self.ops=[];self.truncations=[]
+    def __init__(self):self.math_rows={};self.ops=[];self.truncations=[]
     def rect(self,x,y,w,h,fill='white',stroke=None,r=0):self.ops.append(('rect',(x,y,w,h,fill,stroke,r)))
     def line(self,x1,y1,x2,y2,stroke=BORDER,width=1):self.ops.append(('line',(x1,y1,x2,y2,stroke,width)))
     def poly(self,points,fill=None,stroke=None,width=1):self.ops.append(('poly',(points,fill,stroke,width)))
     def circle(self,x,y,r,fill,stroke=None):self.ops.append(('circle',(x,y,r,fill,stroke)))
     def text(self,s,x,y,size=14,color=N,bold=False,anchor='start'):self.ops.append(('text',(str(s),x,y,size,color,bold,anchor)))
     def wrapped(self,s,x,y,width,size=13,lines=3,leading=19,color=N):
+        from formula_pdf import runs, summary_rows
+        if any(tex for _,tex in runs(str(s or ''))):
+            pdfmetrics.registerFont(UnicodeCIDFont('STSong-Light'))
+            rows,clipped=summary_rows(' '.join(s.split()),width,'STSong-Light',size,toColor(color),leading,lines)
+            if clipped:self.truncations.append(str(s))
+            for i,row in enumerate(rows):
+                self.text(''.join(p.value for p in row),x,y+i*leading,next((p.size for p in row if not p.math),size),color)
+                self.math_rows[len(self.ops)-1]=row
+            return
         # CJK-safe widths; same lines are used in all outputs.
         result=[];row='';used=0
         for ch in ' '.join(str(s or '').split()):
@@ -65,8 +74,11 @@ class Scene:
     def pdf(self):
         pdfmetrics.registerFont(UnicodeCIDFont('STSong-Light'));b=io.BytesIO();c=canvas.Canvas(b,pagesize=(595.28,841.89));c.scale(595.28/840,841.89/1188)
         def color(f):return toColor(f) if f else None
-        for kind,a in self.ops:
-            if kind=='text':
+        for index,(kind,a) in enumerate(self.ops):
+            if index in self.math_rows:
+                from formula_pdf import paint_row
+                paint_row(c,a[1],1188-a[2],self.math_rows[index])
+            elif kind=='text':
                 t,x,y,z,f,bold,anchor=a;c.setFillColor(color(f));c.setFont('STSong-Light',z)
                 (c.drawCentredString if anchor=='middle' else c.drawRightString if anchor=='end' else c.drawString)(x,1188-y,t)
             elif kind=='rect':

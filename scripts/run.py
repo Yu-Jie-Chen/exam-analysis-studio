@@ -213,7 +213,8 @@ def cmd_check(args) -> int:
 
 def cmd_digest(args) -> int:
     work = workdir_of(args.work)
-    return pyenv.run(sys.executable, [str(HERE / "build_digest.py"), str(draft_of(work)), "--out-dir", str(work)])
+    exe = pyenv.find(pyenv.NEEDS["final"], getattr(args, "python", None))
+    return pyenv.run(exe, [str(HERE / "build_digest.py"), str(draft_of(work)), "--out-dir", str(work)])
 
 
 def cmd_approve(args) -> int:

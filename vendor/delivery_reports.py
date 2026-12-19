@@ -1,7 +1,8 @@
 """A2, B2 printable records, and company acceptance record exports."""
 import io,re
 from xml.sax.saxutils import escape
-from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,PageBreak,KeepTogether
+from reportlab.platypus import SimpleDocTemplate,Spacer,Table,TableStyle,PageBreak,KeepTogether
+from formula_pdf import paragraph as Paragraph
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics

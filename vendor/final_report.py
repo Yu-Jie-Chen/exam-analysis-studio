@@ -17,10 +17,12 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor, white
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, KeepTogether
+from reportlab.platypus import SimpleDocTemplate, Spacer, PageBreak, KeepTogether
+from formula_pdf import paragraph as Paragraph
 from standards import stats, group, scored, report_view
 
-ROOT = Path(__file__).resolve().parent
+# 安装包把字体和模板解到 _MEIPASS，源码运行就是本目录。
+ROOT = Path(getattr(__import__('sys'), '_MEIPASS', Path(__file__).resolve().parent))
 ASSETS = ROOT / 'assets'
 W, H = 595.276, 841.89
 O, N, B, D, G, R = '#F65B1B', '#173A5A', '#2868AE', '#222222', '#22AC72', '#F34E40'
@@ -282,6 +284,8 @@ def export_final_pdf(original,kind='first'):
         for fs in (9.0,8.7,8.4,8.1,7.8):
             hs=[measure(m,text_w,fs) for m,_ in cells]
             if 20+sum(hs)<=cell_h:break
+        if 20+sum(hs)>cell_h:
+            raise ValueError(f"第{q['id']}题的摘要超出卡片，请精简摘要并在附件保留完整算式。")
         extra=max(0,min(6,(cell_h-20-sum(hs))/max(1,len(cells))))
         yy=y0+20
         for (m,lab),h in zip(cells,hs):

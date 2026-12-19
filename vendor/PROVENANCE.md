@@ -1,15 +1,16 @@
 # 渲染器来源
 
-- 同步时间：2026-11-08 09:04
-- 来源目录：`F:\文源教育\工作相关\学科设计\教学端工作台`
+- 同步时间：2026-12-19 10:30
+- 来源：wenyuan-workbench
 
 | 文件 | sha256 前 16 位 |
 | --- | --- |
 | standards.py | `09e3d0674bfaf0c4` |
-| final_report.py | `2c44c12d0c973b07` |
-| compact_report.py | `7098c3cb448a529a` |
-| poster_report.py | `a1e27b159f2dd1cf` |
-| delivery_reports.py | `db19b8b2ea346833` |
+| final_report.py | `6a3bf7ab4eb3fb04` |
+| compact_report.py | `dbd28eba7917a0d9` |
+| poster_report.py | `3f1110d362a4fa9c` |
+| delivery_reports.py | `813e615b10ad43dc` |
+| formula_pdf.py | `1a16cb0dfff70871` |
 | assets/WenyuanSans-Regular.ttf | `d8004c73cb9bd8da` |
 | assets/WenyuanSans-Bold.ttf | `f03a944acdc7107b` |
 | assets/DejaVuSerif.ttf | `8f2c103bfa3fd5de` |

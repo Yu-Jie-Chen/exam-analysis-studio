@@ -28,12 +28,12 @@ COMMON = [
 
 # What each output format really imports.
 NEEDS = {
-    "final": ("reportlab", "fitz"),
-    "poster": ("reportlab", "docx"),
-    "compact": ("reportlab", "docx"),
-    "detail": ("reportlab",),
-    "paper": ("reportlab",),
-    "acceptance": ("reportlab",),
+    "final": ("reportlab", "matplotlib.mathtext", "fitz"),
+    "poster": ("reportlab", "matplotlib.mathtext", "docx"),
+    "compact": ("reportlab", "matplotlib.mathtext", "docx"),
+    "detail": ("reportlab", "matplotlib.mathtext",),
+    "paper": ("reportlab", "matplotlib.mathtext",),
+    "acceptance": ("reportlab", "matplotlib.mathtext",),
     "pages": ("fitz",),
 }
 

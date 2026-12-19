@@ -9,7 +9,7 @@ description: >
   化学, 数学, 英语, 生物, 地理 and other subjects. Trigger phrases include 试卷分析,
   分析这张卷子, 逐题分析, 出分析报告, 考试诊断, 讲卷前备课, 试卷分析反馈.
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
   author: "Yujie Chen"
   license: "Proprietary (internal use)"
   repository: "https://github.com/Yu-Jie-Chen/exam-analysis-studio"
@@ -54,7 +54,7 @@ work/<id>/
 > **交付默认：`report.pdf`（五页）+ `analysis.html`（校核用）。** 单页、两页、附录版
 > 只在用户明确要的时候才出——多出的每一份都要单独校核。
 
-> **渲染器是复制品，不是重写。** `vendor/` 里的五个模块和品牌素材来自教学工作台；
+> **渲染器是复制品，不是重写。** `vendor/` 里的六个模块和品牌素材来自教学工作台；
 > 改版式请改工作台，再 `python scripts/sync_engine.py --workbench <教学端工作台>` 同步回来。
 > 不要为了让某段文字塞进去而改 `vendor/`。
 
@@ -79,6 +79,13 @@ work/<id>/
 诊断反馈是写给孩子（或家长）看的一页话：**问题出在哪儿**要说清卡在哪一步、丢了多少分，
 **接下来怎么做**要给动作、次数、期限和自查方式——报告发出后没人再跟进，所以动作只能派给孩子自己：
 写"周日晚上把三样拍照保存好"，不写"拍照发老师"，也不写"家长要多配合"。
+
+## 数学与物理公式排版
+
+- 新写的公式用 $...$ 包住完整表达式。正文、原答、诊断、验收、练习与参考解答都适用。变量斜体，单位正体。多位指数和下标加花括号，分式用 \frac，根号用 \sqrt。写进 JSON 字符串时反斜杠要写两次。
+- 例如在报告文本里写 $a=4\times10^{10}\,\mathrm{m/s^{2}}$、$\frac{at^2}{2}=\frac{V_y t}{2}=V_0t$。学生写错的关系也照录，保留大小写、撇号、不等号、单位和原来的错误，在对照段说明原因。先判断下标和相乘的区别，例如 $qvB$ 是三个量相乘。
+- 日期、题号、选项和得分如 5/8 分用普通文本。旧稿可以自动识别常见算式。遇到歧义须回看原卷，手动圈定表达式与分子分母。长等式拆成两行，摘要留结论，附件保留关键步骤。
+- 出稿后逐页查看预览，重点放大第 3 页卡片和所有附件。对照原稿检查分数线、根号覆盖、上下标、单位、负号、括号和换行。出现裸 ^、下标标记、命令文本、缺字、裁切或重叠时须修正再出稿。详见 [公式排版与检查](references/formulas.md)。
 
 ## Non-negotiable rules
 
@@ -182,7 +189,7 @@ python scripts/run.py finish work/20261025-物理-王小明
 
 单脚本也可以直接用：`render_pages.py`、`validate_draft.py`、`build_digest.py`、`render_report.py`。
 
-依赖：`pip install -r requirements.txt`（`reportlab`、`python-docx`、`pypdfium2`、`PyMuPDF`）。
+依赖：`pip install -r requirements.txt`（`reportlab`、`python-docx`、`pypdfium2`、`PyMuPDF`、`matplotlib>=3.8`）。
 `run.py` 会自动找一个装好这些模块的解释器；找不到就用 `--python <路径>` 指定。
 
 ## First-run checklist
@@ -194,6 +201,7 @@ python scripts/run.py finish work/20261025-物理-王小明
 - [ ] 每个失分题都有原因、训练、验收吗？
 - [ ] 短摘要的字数在限制内吗？（`run.py check` 会报）
 - [ ] 老师签核了吗？（`run.py approve`）
+- [ ] 每个算式的分子分母、根号、指数、下标和单位都对照过预览吗？
 - [ ] 五页 PDF 打开看过吗？附件题目选对了吗？
 
 ## Repository layout

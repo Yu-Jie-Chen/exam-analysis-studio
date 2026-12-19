@@ -22,7 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 VENDOR = HERE.parent / "vendor"
 
-MODULES = ["standards.py", "final_report.py", "compact_report.py", "poster_report.py", "delivery_reports.py"]
+MODULES = ["standards.py", "final_report.py", "compact_report.py", "poster_report.py", "delivery_reports.py", "formula_pdf.py"]
 ASSETS = ["WenyuanSans-Regular.ttf", "WenyuanSans-Bold.ttf", "DejaVuSerif.ttf", "orange_cover.pdf", "OFL.txt", "template-source.json"]
 
 
@@ -77,7 +77,7 @@ def main() -> int:
 
     # 记下来源，方便以后回答"这份渲染器是哪一版"。
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-    lines = [f"# 渲染器来源\n", f"- 同步时间：{stamp}", f"- 来源目录：`{workbench}`", "", "| 文件 | sha256 前 16 位 |", "| --- | --- |"]
+    lines = [f"# 渲染器来源\n", f"- 同步时间：{stamp}", "- 来源：wenyuan-workbench", "", "| 文件 | sha256 前 16 位 |", "| --- | --- |"]
     for target in written:
         lines.append(f"| {target.relative_to(VENDOR).as_posix()} | `{digest(target)}` |")
     lines += [

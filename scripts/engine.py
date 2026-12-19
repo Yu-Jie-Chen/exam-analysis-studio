@@ -2,7 +2,7 @@
 
 `vendor/` holds a byte-for-byte copy of the workbench renderers
 (standards.py, final_report.py, compact_report.py, poster_report.py,
-delivery_reports.py) plus the brand assets they read from `vendor/assets/`.
+delivery_reports.py, formula_pdf.py) plus the brand assets they read from `vendor/assets/`.
 
 The modules use flat imports (`from standards import ...`), so the only thing
 this module does is put `vendor/` on `sys.path`.

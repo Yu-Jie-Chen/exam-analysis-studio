@@ -43,7 +43,7 @@ work/<id>/
 pip install -r requirements.txt
 ```
 
-`reportlab`、`python-docx`、`pypdfium2`、`PyMuPDF`。五页品牌报告要用 PyMuPDF 合成封面与页脚；
+`reportlab`、`python-docx`、`pypdfium2`、`PyMuPDF`、`matplotlib>=3.8`。五页品牌报告要用 PyMuPDF 合成封面与页脚；
 单页 / 两页 / 附录版只需要 reportlab。
 
 `run.py` 会自动挑一个装好这些模块的 Python；想指定就加 `--python <路径>`，
@@ -90,7 +90,7 @@ python scripts\run.py approve work\<id> --all --reviewer 陈老师
 ## 与教学工作台的关系
 
 `vendor/` 里是教学工作台渲染器的**逐字节副本**（`standards.py`、`final_report.py`、
-`compact_report.py`、`poster_report.py`、`delivery_reports.py` 与品牌素材）。
+`compact_report.py`、`poster_report.py`、`delivery_reports.py`、`formula_pdf.py` 与品牌素材）。
 版式只有一处真源：工作台。改了工作台就同步回来：
 
 ```bat
@@ -129,3 +129,7 @@ examples/             虚构学生的完整示例
 一次配置本机连接后，Skill 会完成学生匹配、提交和回执检查。学生重名时需指定 ID；工作台没启动时先保留文件和待归档清单，之后原样重试不会重复入库。新题目/诊断不会自动发布。
 
 具体配置、命令和失败重试见 [工作台自动归档](references/workbench-archive.md)。客户端只依赖 Python 标准库，学生文件、归档清单、回执和令牌不上传 GitHub。
+
+## 公式与回归检查
+
+PDF 采用离线矢量公式，HTML 分析稿内嵌公式。详见[公式排版与检查](references/formulas.md)。升级后运行 `python -m pip install -r requirements.txt` 和 `python tests/test_formula_pdf.py`。

@@ -62,7 +62,7 @@ def esc(value) -> str:
 
 
 def text(value) -> str:
-    return esc(value).replace("\n", "<br>")
+    return load("formula_pdf").rich_html(value)
 
 
 def badge(label: str, tone: str = "") -> str:
